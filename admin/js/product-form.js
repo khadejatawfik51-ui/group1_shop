@@ -1,4 +1,4 @@
-// MODULE A2 · Products  ·  Owner: [name]
+// MODULE A2 · Products  ·  Owner: Shahid
 // Admin · Product
 requireAdmin();
     // One page for BOTH create and edit:
