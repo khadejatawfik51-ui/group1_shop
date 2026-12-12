@@ -9,25 +9,25 @@
 </head>
 <body>
   <header class="site-header">
-    <a href="index.html" class="logo">[Shop name]</a>
+    <a href="index.html" class="logo">Blossom</a>  <!-- ✅ CHANGED (from teammate) -->
     <nav>
       <a href="index.html">Products</a>
       <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
       <a href="orders.html">My orders</a>
-      <!-- "Log in" / "Hi, name · Log out" is added by shared/js/ui.js -->  <!-- ✅ CHANGED -->
+      <!-- "Log in" / "Hi, name · Log out" is added by shared/js/ui.js -->
     </nav>
   </header>
 
   <main class="container">
     <h1>Products</h1>
     <form id="filters" class="filters">
-      <label for="search" class="sr-only">Search</label>          <!-- ✅ ADDED -->
+      <label for="search" class="sr-only">Search</label>
       <input id="search" type="search" placeholder="Search…">
 
-      <label for="category" class="sr-only">Category</label>      <!-- ✅ ADDED -->
+      <label for="category" class="sr-only">Category</label>
       <select id="category"><option value="">All categories</option></select>
 
-      <label for="sort" class="sr-only">Sort</label>              <!-- ✅ ADDED -->
+      <label for="sort" class="sr-only">Sort</label>
       <select id="sort">
         <option value="newest">Newest</option>
         <option value="price_asc">Price: low to high</option>
@@ -48,8 +48,3 @@
   <script src="js/index.js"></script>
 </body>
 </html>
-
-
-git add .
-git commit -m "S1: labels for search and filters"
-git pull --no-rebase --no-edit
