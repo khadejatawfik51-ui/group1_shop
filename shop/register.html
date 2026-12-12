@@ -1,0 +1,30 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Create account</title>
+      <link rel="stylesheet" href="../shared/css/base.css">
+      <link rel="stylesheet" href="css/shop.css">
+    </head>
+    <body>
+
+      <main class="container">
+        <h1>Create account</h1>
+<form id="register-form" novalidate>
+  <div class="field"><label for="name">Name</label><input id="name" required><small data-error-for="name"></small></div>
+  <div class="field"><label for="email">Email</label><input id="email" type="email" required><small data-error-for="email"></small></div>
+  <div class="field"><label for="password">Password (min 6)</label><input id="password" type="password" required><small data-error-for="password"></small></div>
+  <div class="field"><label for="password_confirmation">Repeat password</label><input id="password_confirmation" type="password" required></div>
+  <button type="submit" class="btn">Create account</button>
+</form>
+<p id="message" hidden></p>
+      </main>
+
+      <!-- Order matters: config → api → ui → this page's script -->
+      <script src="../shared/js/config.js"></script>
+      <script src="../shared/js/api.js"></script>
+      <script src="../shared/js/ui.js"></script>
+      <script src="js/register.js"></script>
+    </body>
+    </html>

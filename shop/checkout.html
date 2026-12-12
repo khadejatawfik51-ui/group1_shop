@@ -1,0 +1,40 @@
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Checkout</title>
+        <link rel="stylesheet" href="../shared/css/base.css">
+        <link rel="stylesheet" href="css/shop.css">
+      </head>
+      <body>
+        <header class="site-header">
+  <a href="index.html" class="logo">[Shop name]</a>
+  <nav>
+    <a href="index.html">Products</a>
+    <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+    <a href="orders.html">My orders</a>
+    <!-- TODO: show "Log in" or "Hi, name · Log out" depending on auth.isLoggedIn() -->
+  </nav>
+</header>
+        <main class="container">
+          <h1>Checkout</h1>
+  <section id="summary"></section>
+  <form id="checkout-form">
+    <div class="field">
+      <label for="address">Shipping address</label>
+      <textarea id="address" rows="3" required></textarea>
+      <small data-error-for="shipping_address"></small>
+    </div>
+    <button type="submit" class="btn">Place order</button>
+  </form>
+  <p id="message" hidden></p>
+        </main>
+
+        <!-- Order matters: config → api → ui → this page's script -->
+        <script src="../shared/js/config.js"></script>
+        <script src="../shared/js/api.js"></script>
+        <script src="../shared/js/ui.js"></script>
+        <script src="js/checkout.js"></script>
+      </body>
+      </html>

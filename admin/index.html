@@ -1,0 +1,36 @@
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Admin · Dashboard</title>
+        <link rel="stylesheet" href="../shared/css/base.css">
+        <link rel="stylesheet" href="css/admin.css">
+      </head>
+      <body>
+        <header class="admin-header">
+  <strong>[Shop name] · Admin</strong>
+  <nav>
+    <a href="index.html">Dashboard</a>
+    <a href="products.html">Products</a>
+    <a href="categories.html">Categories</a>
+    <a href="orders.html">Orders</a>
+    <a href="customers.html">Customers</a>
+    <button type="button" id="logout-button" class="btn btn--secondary">Log out</button>
+  </nav>
+</header>
+        <main class="container">
+          <h1>Dashboard</h1>
+  <section id="stats" class="stat-cards"></section>
+  <section><h2>Orders by status</h2><div id="orders-by-status"></div></section>
+  <section><h2>Low stock (under 5)</h2><ul id="low-stock"></ul></section>
+  <section><h2>Recent orders</h2><table id="recent-orders"></table></section>
+        </main>
+
+        <!-- Order matters: config → api → ui → this page's script -->
+        <script src="../shared/js/config.js"></script>
+        <script src="../shared/js/api.js"></script>
+        <script src="../shared/js/ui.js"></script>
+        <script src="js/index.js"></script>
+      </body>
+      </html>

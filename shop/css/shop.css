@@ -1,0 +1,9 @@
+/* Customer shop styles. Make it look like YOUR brand. */
+.site-header { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px;
+               background: var(--color-surface); border-bottom: 1px solid var(--color-border); }
+.site-header nav { display: flex; gap: 16px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: var(--space); }
+.filters input { flex: 1 1 220px; width: auto; }
+.filters select { width: auto; }
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space); }
+/* TODO: .product-card, .product-detail, cart rows, order cards, responsive tweaks */

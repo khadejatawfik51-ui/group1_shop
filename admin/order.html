@@ -1,0 +1,40 @@
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Admin · Order</title>
+        <link rel="stylesheet" href="../shared/css/base.css">
+        <link rel="stylesheet" href="css/admin.css">
+      </head>
+      <body>
+        <header class="admin-header">
+  <strong>[Shop name] · Admin</strong>
+  <nav>
+    <a href="index.html">Dashboard</a>
+    <a href="products.html">Products</a>
+    <a href="categories.html">Categories</a>
+    <a href="orders.html">Orders</a>
+    <a href="customers.html">Customers</a>
+    <button type="button" id="logout-button" class="btn btn--secondary">Log out</button>
+  </nav>
+</header>
+        <main class="container">
+          <a href="orders.html">← Back to orders</a>
+  <h1 id="order-title">Order</h1>
+  <section id="order-details"></section>
+  <label for="status">Status</label>
+  <select id="status">
+    <option>pending</option><option>paid</option><option>shipped</option><option>delivered</option><option>cancelled</option>
+  </select>
+  <button type="button" id="save-status" class="btn">Update status</button>
+  <p id="message" hidden></p>
+        </main>
+
+        <!-- Order matters: config → api → ui → this page's script -->
+        <script src="../shared/js/config.js"></script>
+        <script src="../shared/js/api.js"></script>
+        <script src="../shared/js/ui.js"></script>
+        <script src="js/order.js"></script>
+      </body>
+      </html>

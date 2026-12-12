@@ -1,0 +1,39 @@
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Admin · Categories</title>
+        <link rel="stylesheet" href="../shared/css/base.css">
+        <link rel="stylesheet" href="css/admin.css">
+      </head>
+      <body>
+        <header class="admin-header">
+  <strong>[Shop name] · Admin</strong>
+  <nav>
+    <a href="index.html">Dashboard</a>
+    <a href="products.html">Products</a>
+    <a href="categories.html">Categories</a>
+    <a href="orders.html">Orders</a>
+    <a href="customers.html">Customers</a>
+    <button type="button" id="logout-button" class="btn btn--secondary">Log out</button>
+  </nav>
+</header>
+        <main class="container">
+          <h1>Categories</h1>
+  <form id="category-form" class="inline-form">
+    <input id="category-name" placeholder="New category name" aria-label="Category name" required>
+    <button type="submit" class="btn">Add</button>
+  </form>
+  <small data-error-for="name"></small>
+  <table id="categories-table" class="table"></table>
+  <p id="message" hidden></p>
+        </main>
+
+        <!-- Order matters: config → api → ui → this page's script -->
+        <script src="../shared/js/config.js"></script>
+        <script src="../shared/js/api.js"></script>
+        <script src="../shared/js/ui.js"></script>
+        <script src="js/categories.js"></script>
+      </body>
+      </html>

@@ -1,0 +1,43 @@
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Admin · Product</title>
+        <link rel="stylesheet" href="../shared/css/base.css">
+        <link rel="stylesheet" href="css/admin.css">
+      </head>
+      <body>
+        <header class="admin-header">
+  <strong>[Shop name] · Admin</strong>
+  <nav>
+    <a href="index.html">Dashboard</a>
+    <a href="products.html">Products</a>
+    <a href="categories.html">Categories</a>
+    <a href="orders.html">Orders</a>
+    <a href="customers.html">Customers</a>
+    <button type="button" id="logout-button" class="btn btn--secondary">Log out</button>
+  </nav>
+</header>
+        <main class="container">
+          <a href="products.html">← Back to products</a>
+  <h1 id="form-title">New product</h1>
+  <form id="product-form" novalidate>
+    <div class="field"><label for="name">Name</label><input id="name" required><small data-error-for="name"></small></div>
+    <div class="field"><label for="category_id">Category</label><select id="category_id"></select><small data-error-for="category_id"></small></div>
+    <div class="field"><label for="price">Price</label><input id="price" type="number" step="0.01" min="0" required><small data-error-for="price"></small></div>
+    <div class="field"><label for="stock">Stock</label><input id="stock" type="number" min="0" required><small data-error-for="stock"></small></div>
+    <div class="field"><label for="image_url">Image URL</label><input id="image_url" type="url"><small data-error-for="image_url"></small></div>
+    <div class="field"><label for="description">Description</label><textarea id="description" rows="4"></textarea></div>
+    <button type="submit" class="btn">Save</button>
+  </form>
+  <p id="message" hidden></p>
+        </main>
+
+        <!-- Order matters: config → api → ui → this page's script -->
+        <script src="../shared/js/config.js"></script>
+        <script src="../shared/js/api.js"></script>
+        <script src="../shared/js/ui.js"></script>
+        <script src="js/product-form.js"></script>
+      </body>
+      </html>

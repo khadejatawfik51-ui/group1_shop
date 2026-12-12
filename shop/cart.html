@@ -1,0 +1,34 @@
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Your cart</title>
+        <link rel="stylesheet" href="../shared/css/base.css">
+        <link rel="stylesheet" href="css/shop.css">
+      </head>
+      <body>
+        <header class="site-header">
+  <a href="index.html" class="logo">[Shop name]</a>
+  <nav>
+    <a href="index.html">Products</a>
+    <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+    <a href="orders.html">My orders</a>
+    <!-- TODO: show "Log in" or "Hi, name · Log out" depending on auth.isLoggedIn() -->
+  </nav>
+</header>
+        <main class="container">
+          <h1>Your cart</h1>
+  <div id="cart-items"></div>
+  <p class="cart-total">Total: <strong id="cart-total">0.00 LYD</strong></p>
+  <a href="checkout.html" id="checkout-link" class="btn">Go to checkout</a>
+  <p id="message" hidden></p>
+        </main>
+
+        <!-- Order matters: config → api → ui → this page's script -->
+        <script src="../shared/js/config.js"></script>
+        <script src="../shared/js/api.js"></script>
+        <script src="../shared/js/ui.js"></script>
+        <script src="js/cart.js"></script>
+      </body>
+      </html>
