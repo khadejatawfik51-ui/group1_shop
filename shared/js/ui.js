@@ -35,3 +35,60 @@ function setLoading(button, loading, text = "Please wait…") {
   else if (button.dataset.label) button.textContent = button.dataset.label;
   button.disabled = loading;
 }
+// ✅ ADDED ↓ ============================================================
+// S2 + S3 · Shop header: login state + cart count  ·  Owner: Khadeja
+// Runs by itself on every shop page that has <header class="site-header">.
+
+/** make("p", "price", "12.00 LYD") — text goes in with textContent (safe). */
+function make(tag, className = "", text = "") {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== "") element.textContent = text;
+  return element;
+}
+
+/** Update the number in the header: Cart (3) */
+function setCartCount(count) {
+  const counter = $("#cart-count");
+  if (counter) counter.textContent = count ?? 0;
+}
+
+/** "Log in"  or  "Hi, name · Log out" */
+function renderHeaderAuth(box) {
+  box.replaceChildren();
+
+  if (!auth.isLoggedIn()) {
+    const loginLink = make("a", "", "Log in");
+    const here = location.pathname.split("/").pop() + location.search;
+    loginLink.href = `login.html?next=${encodeURIComponent(here)}`;
+    box.append(loginLink);
+    setCartCount(0);
+    return;
+  }
+
+  const hello = make("span", "", `Hi, ${auth.user()?.name ?? ""}`);
+  const logoutButton = make("button", "btn btn--secondary", "Log out");
+  logoutButton.type = "button";
+  logoutButton.addEventListener("click", () => logout("index.html"));
+  box.append(hello, logoutButton);
+}
+
+async function initShopHeader() {
+  const nav = $(".site-header nav");
+  if (AUTH_SCOPE !== "shop" || !nav) return; // admin + login/register pages: nothing to do
+
+  const box = make("span", "header-auth");
+  nav.append(box);
+  renderHeaderAuth(box);
+
+  if (!auth.isLoggedIn()) return;
+  try {
+    const cart = await api("/cart");
+    setCartCount(cart.count);
+  } catch (error) {
+    if (error.status === 401) renderHeaderAuth(box); // token expired → show "Log in" again
+  }
+}
+
+initShopHeader();
+// ✅ ADDED ↑ ============================================================
