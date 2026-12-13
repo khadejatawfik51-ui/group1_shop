@@ -11,3 +11,11 @@
 /* ✅ ADDED · A2 products table · Owner: Shahid */
 .table-wrap { overflow-x: auto; }
 .table img { width: 56px; height: 56px; object-fit: cover; border-radius: var(--radius); }
+/* ✅ ADDED · A3 categories · Owner: Gezlan */
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+.btn--danger { background: #c0392b; color: #fff; }
+.actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.field-error { display: block; color: #c0392b; }
