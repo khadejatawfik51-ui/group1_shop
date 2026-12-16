@@ -19,3 +19,8 @@
 .btn--danger { background: #c0392b; color: #fff; }
 .actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 .field-error { display: block; color: #c0392b; }
+/* ✅ ADDED · A2 products: low stock, badges, pagination · Owner: Shahid */
+.low-stock td { background: #fff4f2; }
+.badge { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 13px; }
+.badge--danger { background: #fbe9e7; color: var(--color-danger); }
+.pagination { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 15px; margin: 24px 0; }
