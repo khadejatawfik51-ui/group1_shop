@@ -1,33 +1,40 @@
-      <!DOCTYPE html>
-      <html lang="en">
-      <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Admin · Customers</title>
-        <link rel="stylesheet" href="../shared/css/base.css">
-        <link rel="stylesheet" href="css/admin.css">
-      </head>
-      <body>
-        <header class="admin-header">
-  <strong>Blossom · Admin</strong>
-  <nav>
-    <a href="index.html">Dashboard</a>
-    <a href="products.html">Products</a>
-    <a href="categories.html">Categories</a>
-    <a href="orders.html">Orders</a>
-    <a href="customers.html">Customers</a>
-    <button type="button" id="logout-button" class="btn btn--secondary">Log out</button>
-  </nav>
-</header>
-        <main class="container">
-          <h1>Customers</h1>
-  <table id="customers-table" class="table"></table>
-        </main>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin · Customers</title>
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <header class="admin-header">
+    <strong>Blossom · Admin</strong>
+    <nav>
+      <a href="index.html">Dashboard</a>
+      <a href="products.html">Products</a>
+      <a href="categories.html">Categories</a>
+      <a href="orders.html">Orders</a>
+      <a href="customers.html">Customers</a>
+      <button type="button" id="logout-button" class="btn btn--secondary">Log out</button>
+    </nav>
+  </header>
 
-        <!-- Order matters: config → api → ui → this page's script -->
-        <script src="../shared/js/config.js"></script>
-        <script src="../shared/js/api.js"></script>
-        <script src="../shared/js/ui.js"></script>
-        <script src="js/customers.js"></script>
-      </body>
-      </html>
+  <main class="container">
+    <h1>Customers</h1>
+    <div class="search-box">
+      <label for="customer-search">Search by name</label>
+      <input id="customer-search" type="search" placeholder="Type a name…">
+    </div>
+    <div class="table-wrap">
+      <table id="customers-table" class="table"></table>
+    </div>
+    <p id="message" hidden></p>
+  </main>
+
+  <script src="../shared/js/config.js"></script>
+  <script src="../shared/js/api.js"></script>
+  <script src="../shared/js/ui.js"></script>
+  <script src="js/customers.js"></script>
+</body>
+</html>
