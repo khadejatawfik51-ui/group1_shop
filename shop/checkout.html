@@ -1,40 +1,48 @@
-      <!DOCTYPE html>
-      <html lang="en">
-      <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Checkout</title>
-        <link rel="stylesheet" href="../shared/css/base.css">
-        <link rel="stylesheet" href="css/shop.css">
-      </head>
-      <body>
-        <header class="site-header">
-  <a href="index.html" class="logo">Blossom</a>
-  <nav>
-    <a href="index.html">Products</a>
-    <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
-    <a href="orders.html">My orders</a>
-    <!-- TODO: show "Log in" or "Hi, name · Log out" depending on auth.isLoggedIn() -->
-  </nav>
-</header>
-        <main class="container">
-          <h1>Checkout</h1>
-  <section id="summary"></section>
-  <form id="checkout-form">
-    <div class="field">
-      <label for="address">Shipping address</label>
-      <textarea id="address" rows="3" required></textarea>
-      <small data-error-for="shipping_address"></small>
-    </div>
-    <button type="submit" class="btn">Place order</button>
-  </form>
-  <p id="message" hidden></p>
-        </main>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout</title>
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="css/shop.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">Blossom</a>
+    <nav>
+      <a href="index.html">Products</a>
+      <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+      <a href="orders.html">My orders</a>
+    </nav>
+  </header>
 
-        <!-- Order matters: config → api → ui → this page's script -->
-        <script src="../shared/js/config.js"></script>
-        <script src="../shared/js/api.js"></script>
-        <script src="../shared/js/ui.js"></script>
-        <script src="js/checkout.js"></script>
-      </body>
-      </html>
+  <main class="container">
+    <h1>Checkout</h1>
+    <p id="message" hidden></p>
+
+    <section aria-labelledby="summary-title" class="checkout-summary">
+      <h2 id="summary-title">Order summary</h2>
+      <div class="table-wrap">
+        <table id="checkout-items" class="table"></table>
+      </div>
+      <p id="checkout-total" class="checkout-total"></p>
+    </section>
+
+    <form id="checkout-form" class="checkout-form" hidden>
+      <label for="shipping-address">Shipping address</label>
+      <textarea id="shipping-address" name="shipping_address" rows="3" required
+                placeholder="City, street, building…"></textarea>
+      <small data-error-for="shipping_address"></small>
+      <button type="submit" id="place-order" class="btn">Place order</button>
+    </form>
+
+    <p id="back-to-shop" hidden><a href="index.html">← Back to the shop</a></p>
+  </main>
+
+  <script src="../shared/js/config.js"></script>
+  <script src="../shared/js/api.js"></script>
+  <script src="../shared/js/ui.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>
