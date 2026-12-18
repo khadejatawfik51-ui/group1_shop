@@ -28,3 +28,44 @@
 .product-form { max-width: 640px; }
 .product-form [data-error-for] { display: block; }
 .image-preview { max-width: 220px; max-height: 160px; margin-top: 8px; object-fit: cover; border: 1px solid var(--color-border); border-radius: var(--radius); }
+/* ✅ ADDED · A1 dashboard + A3 customers · Owner: Ghazlan */
+.stat-card { background: var(--color-surface); border: 1px solid var(--color-border);
+             border-radius: var(--radius); padding: 16px; }
+.stat-card__label { margin: 0; font-size: 0.9rem; opacity: 0.75; }
+.stat-card__value { margin: 4px 0 0; font-size: 1.6rem; font-weight: 700; }
+
+.panel { margin-top: 24px; }
+.dashboard-grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+
+.status-chart__row { display: grid; grid-template-columns: 90px 1fr 32px; gap: 8px;
+                     align-items: center; margin-bottom: 8px; }
+.status-chart__track { background: var(--color-border); border-radius: 4px; height: 14px; overflow: hidden; }
+.status-chart__bar { height: 100%; background: #4a6cf7; transition: width 0.4s ease; }
+.status-chart__bar--paid { background: #2e86de; }
+.status-chart__bar--shipped { background: #8e44ad; }
+.status-chart__bar--delivered { background: #27ae60; }
+.status-chart__bar--cancelled { background: #c0392b; }
+.status-chart__bar--pending { background: #e1a100; }
+.status-chart__count { text-align: right; font-weight: 600; }
+
+.low-stock { list-style: none; padding: 0; margin: 0; }
+.low-stock li { display: flex; justify-content: space-between; gap: 8px;
+                padding: 8px 0; border-bottom: 1px solid var(--color-border); }
+.low-stock__count { color: #c0392b; font-weight: 600; }
+
+.search-box { display: flex; flex-direction: column; gap: 4px; max-width: 320px; margin-bottom: 16px; }
+
+/* Status badges (also used by A4 orders) */
+.badge { display: inline-block; padding: 2px 10px; border-radius: 999px;
+         font-size: 0.8rem; font-weight: 600; text-transform: capitalize; }
+.badge--pending   { background: #fff4d6; color: #7a5600; }
+.badge--paid      { background: #dceeff; color: #1b4f86; }
+.badge--shipped   { background: #efe1f7; color: #5b2a78; }
+.badge--delivered { background: #dff5e6; color: #1d6b3a; }
+.badge--cancelled { background: #fbe0dd; color: #8a2419; }
+
+@media (max-width: 480px) {
+  .admin-header { flex-direction: column; gap: 8px; align-items: flex-start; }
+  .admin-header nav { flex-wrap: wrap; gap: 10px; }
+  .status-chart__row { grid-template-columns: 80px 1fr 28px; }
+}
