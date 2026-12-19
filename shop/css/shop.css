@@ -418,4 +418,54 @@
   .hero { padding: 38px 22px; }
   .category-tile { width: calc(33.33% - 10px); }   /* three tiles in a row on a phone */
   .product-row { grid-auto-columns: 200px; }
+}/* ✅ ADDED · M0 shop header and layout: logo, menu icons, Log in button, banner across the screen · Owner: Shahid */
+
+/* Header content lines up with the page content (same width as .container in base.css) */
+.site-header { padding: 14px max(16px, calc((100% - var(--container, 1100px)) / 2 + 16px)); }
+.site-header nav { gap: 28px; }
+
+/* Shop name next to the logo: capital letters with space between them, like in the logo */
+.site-header .logo { font-size: 21px; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase; }
+
+/* Menu links: dark text with a small icon from assets/images */
+.site-header nav > a { color: var(--color-text); font-weight: 500; white-space: nowrap; }
+.site-header nav > a:hover, .site-header nav > a:focus-visible { color: var(--color-primary); }
+.site-header nav > a::before { content: ""; display: inline-block; width: 20px; height: 20px; margin-right: 8px;
+                               vertical-align: -4px; background: center / contain no-repeat; }
+.site-header nav > a[href="index.html"]::before { background-image: url("../../assets/images/icon-products.svg"); }
+.site-header nav > a[href="cart.html"]::before { background-image: url("../../assets/images/icon-cart.svg"); }
+.site-header nav > a[href="orders.html"]::before { background-image: url("../../assets/images/icon-orders.svg"); }
+
+/* "Log in" looks like a button */
+.site-header .header-auth a { padding: 8px 22px; border-radius: 999px; background: var(--color-primary); color: #fff; font-weight: 600; }
+.site-header .header-auth a:hover, .site-header .header-auth a:focus-visible { color: #fff; opacity: 0.88; }
+
+/* Banner across the whole screen (shop/index.html puts it outside .container, with the class hero--wide).
+   The full logo on the right is a picture from assets/images; its right edge lines up with the page content.
+   The gradient only makes one corner darker. */
+.hero--wide { margin: 0 0 36px; padding: 0; border-radius: 0;
+              background-image: url("../../assets/images/logo-light.svg"), linear-gradient(135deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.35));
+              background-repeat: no-repeat; background-size: auto 104%, 100% 100%;
+              background-position: right max(16px, calc((100vw - var(--container, 1100px)) / 2 + 16px)) center, center; }
+.hero--wide .hero__inner { padding-top: 84px; padding-bottom: 84px; }
+.hero--wide h1 { font-size: clamp(32px, 4.6vw, 58px); }
+.hero--wide .hero__text { max-width: 520px; font-size: 18px; }
+
+/* Category tiles share the full width; the six new arrivals fill one row on a wide screen
+   (six = NEW_ARRIVALS_COUNT in js/index.js). On a narrower screen the row scrolls sideways. */
+.category-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.category-tile { width: auto; }
+.product-row { grid-auto-columns: max(180px, calc((100% - 5 * var(--space)) / 6)); }
+
+@media (max-width: 999px) {      /* not enough room beside the title: the banner shows no logo */
+  .hero--wide { background-image: linear-gradient(135deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.35)); background-size: 100% 100%; background-position: center; }
+}
+@media (max-width: 650px) {
+  .site-header nav { gap: 10px 14px; }
+  .site-header nav > a::before { display: none; }              /* phone: words only, so the menu stays on one line */
+  .site-header .logo { font-size: 19px; }
+  .site-header .header-auth a { padding: 5px 14px; }
+  .hero--wide .hero__inner { padding-top: 44px; padding-bottom: 44px; }
+  .category-tiles { grid-template-columns: repeat(3, 1fr); }
+  .product-row { grid-auto-columns: 200px; }
 }
