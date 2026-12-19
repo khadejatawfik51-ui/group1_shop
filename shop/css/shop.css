@@ -385,4 +385,37 @@
 .badge--paid      { background: #dceeff; color: #1b4f86; }
 .badge--shipped   { background: #efe1f7; color: #5b2a78; }
 .badge--delivered { background: #dff5e6; color: #1d6b3a; }
-.badge--cancelled { background: #fbe0dd; color: #8a2419; }
+.badge--cancelled { background: #fbe0dd; color: #8a2419; }  
+/* ✅ ADDED · S1 home page: welcome banner, category tiles, new arrivals row · Owner: Khadeja */
+
+/* Welcome banner. Its colour is the shop colour from base.css; the gradients only add
+   two soft circles and a darker corner on top of that colour. */
+.hero { margin: 8px 0 32px; padding: 60px 44px; border-radius: 24px; color: #fff;
+        background-color: var(--color-primary);
+        background-image: radial-gradient(circle at 86% 18%, rgba(255, 255, 255, 0.16) 0 90px, transparent 91px),
+                          radial-gradient(circle at 97% 92%, rgba(255, 255, 255, 0.10) 0 150px, transparent 151px),
+                          linear-gradient(135deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.35)); }
+.hero h1 { margin: 8px 0 12px; font-size: clamp(30px, 5vw, 50px); line-height: 1.12; }
+.hero__eyebrow { margin: 0; font-size: 14px; letter-spacing: 3px; text-transform: uppercase; }
+.hero__text { margin: 0 0 24px; max-width: 460px; }
+.hero__button { background: #fff; border-color: #fff; color: var(--color-primary); font-weight: 600; }
+
+/* Category tiles: buttons that wrap onto new lines when there is no room */
+.category-tiles { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 32px; }
+.category-tile { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 124px; padding: 16px 8px;
+                 background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius);
+                 color: var(--color-text); font: inherit; cursor: pointer; }
+.category-tile:hover, .category-tile:focus-visible { border-color: var(--color-primary); }
+.category-tile__icon { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%;
+                       background: #f6e8ea; color: var(--color-primary);
+                       font-family: var(--font-heading, Georgia, serif); font-size: 26px; }
+
+/* New arrivals: one row of cards that scrolls sideways inside itself (the page does not) */
+.product-row { display: grid; grid-auto-flow: column; grid-auto-columns: 232px; gap: var(--space);
+               overflow-x: auto; padding: 6px 4px 12px; margin-bottom: 32px; }
+
+@media (max-width: 600px) {
+  .hero { padding: 38px 22px; }
+  .category-tile { width: calc(33.33% - 10px); }   /* three tiles in a row on a phone */
+  .product-row { grid-auto-columns: 200px; }
+}
