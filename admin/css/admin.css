@@ -72,3 +72,16 @@
 /* ✅ ADDED · A1 admin header: shop colour + a "Log out" button you can read · Owner: Gezlan */
 .admin-header { background: var(--color-primary); }
 .admin-header .btn--secondary { color: #fff; border-color: rgba(255, 255, 255, 0.6); }
+/* ✅ ADDED · A4 orders: status filter, customer cell, order page · Owner: Shahid */
+.orders-filter { max-width: 280px; }
+.order-customer small { display: block; color: var(--color-muted); }
+.order-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space); margin: var(--space) 0 24px; }
+.order-box { padding: var(--space); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); }
+.order-box h2 { margin: 0 0 8px; font-size: 1.15rem; }
+.order-box p { margin: 0 0 4px; }
+.order-box .message { margin: 12px 0 0; }
+.order-address { white-space: pre-line; }
+.status-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; margin-top: 12px; }
+.status-form .field { flex: 1 1 160px; margin-bottom: 0; }
+.table tfoot th { text-align: right; }
+.table tfoot th, .table tfoot td { font-weight: 700; }

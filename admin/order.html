@@ -1,40 +1,97 @@
-      <!DOCTYPE html>
-      <html lang="en">
-      <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Admin · Order</title>
-        <link rel="stylesheet" href="../shared/css/base.css">
-        <link rel="stylesheet" href="css/admin.css">
-      </head>
-      <body>
-        <header class="admin-header">
-  <strong>Blossom · Admin</strong>
-  <nav>
-    <a href="index.html">Dashboard</a>
-    <a href="products.html">Products</a>
-    <a href="categories.html">Categories</a>
-    <a href="orders.html">Orders</a>
-    <a href="customers.html">Customers</a>
-    <button type="button" id="logout-button" class="btn btn--secondary">Log out</button>
-  </nav>
-</header>
-        <main class="container">
-          <a href="orders.html">← Back to orders</a>
-  <h1 id="order-title">Order</h1>
-  <section id="order-details"></section>
-  <label for="status">Status</label>
-  <select id="status">
-    <option>pending</option><option>paid</option><option>shipped</option><option>delivered</option><option>cancelled</option>
-  </select>
-  <button type="button" id="save-status" class="btn">Update status</button>
-  <p id="message" hidden></p>
-        </main>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin · Order</title>
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <header class="admin-header">
+    <strong>Blossom · Admin</strong>
+    <nav>
+      <a href="index.html">Dashboard</a>
+      <a href="products.html">Products</a>
+      <a href="categories.html">Categories</a>
+      <a href="orders.html">Orders</a>
+      <a href="customers.html">Customers</a>
+      <button type="button" id="logout-button" class="btn btn--secondary">Log out</button>
+    </nav>
+  </header>
 
-        <!-- Order matters: config → api → ui → this page's script -->
-        <script src="../shared/js/config.js"></script>
-        <script src="../shared/js/api.js"></script>
-        <script src="../shared/js/ui.js"></script>
-        <script src="js/order.js"></script>
-      </body>
-      </html>
+  <main class="container">
+    <a href="orders.html">← Back to orders</a>
+    <h1 id="order-title">Order</h1>
+
+    <!-- "Loading…", "Order not found." and errors appear here -->
+    <p id="message" role="status" hidden></p>
+
+    <!-- Everything about the order. Hidden until the order has loaded. -->
+    <section id="order-details" hidden>
+      <div class="order-grid">
+        <div class="order-box">
+          <h2>Customer</h2>
+          <p id="customer-name"></p>
+          <p id="customer-email"></p>
+          <p id="order-date"></p>
+        </div>
+
+        <div class="order-box">
+          <h2>Shipping address</h2>
+          <p id="shipping-address" class="order-address"></p>
+        </div>
+
+        <div class="order-box">
+          <h2>Status</h2>
+          <p>Now: <span id="current-status" class="badge"></span></p>
+
+          <form id="status-form" class="status-form">
+            <div class="field">
+              <label for="status">Change status to</label>
+              <select id="status">
+                <option value="pending">Pending</option>
+                <option value="paid">Paid</option>
+                <option value="shipped">Shipped</option>
+                <option value="delivered">Delivered</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </div>
+            <button type="submit" id="save-status" class="btn">Update status</button>
+          </form>
+
+          <!-- "Status changed to shipped." or the reason the API said no -->
+          <p id="status-message" role="status" hidden></p>
+        </div>
+      </div>
+
+      <h2>Items</h2>
+      <div class="table-wrap">
+        <table id="items-table" class="table">
+          <thead>
+            <tr>
+              <th scope="col">Product</th>
+              <th scope="col">Price</th>
+              <th scope="col">Quantity</th>
+              <th scope="col">Subtotal</th>
+            </tr>
+          </thead>
+          <tbody id="items-body"></tbody>
+          <tfoot>
+            <tr>
+              <th scope="row" colspan="3">Total</th>
+              <td id="order-total"></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Order matters: config → api → ui → this page's script -->
+  <script src="../shared/js/config.js"></script>
+  <script src="../shared/js/api.js"></script>
+  <script src="../shared/js/ui.js"></script>
+  <script src="js/order.js"></script>
+</body>
+</html>
