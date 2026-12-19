@@ -1,5 +1,6 @@
 // MODULE S1 · Catalogue  ·  Owner: Khadeja
 // Products page: list, search, category filter, sort and pagination.
+// ✅ ADDED · Home page sections: welcome banner, category tiles and a "New arrivals" row.
 
 // ---------------------------------------------------------------------
 // 1) Elements from shop/index.html that this page uses
@@ -11,11 +12,18 @@ const searchInput = $("#search");          // search text box
 const categorySelect = $("#category");     // category dropdown
 const sortSelect = $("#sort");             // sort dropdown (newest, price_asc, price_desc, name)
 
+// ✅ ADDED · elements of the home page sections
+const categorySection = $("#category-section");        // "Shop by category" block (hidden until it has tiles)
+const categoryTiles = $("#category-tiles");            // one tile (button) per category goes in here
+const newArrivalsRow = $("#new-arrivals");             // row with the newest products
+const newArrivalsStatus = $("#new-arrivals-status");   // "Loading…", "No products yet." or an error for that row
+
 // ---------------------------------------------------------------------
 // 2) Page state (values that change while the user uses the page)
 // ---------------------------------------------------------------------
 let currentPage = 1;      // which page of products we are showing
 let searchDelayTimer;     // timer used to wait until the user stops typing
+const NEW_ARRIVALS_COUNT = 6;   // ✅ ADDED · how many products the "New arrivals" row shows
 
 // ---------------------------------------------------------------------
 // 3) TODO 1 · GET /categories → fill the category dropdown
@@ -32,10 +40,40 @@ async function loadCategories() {
       // Value sent to the API. If filtering shows nothing, use category.id here.
       categoryOption.value = category.slug ?? category.id;
       categorySelect.append(categoryOption);
+
+      // ✅ ADDED · the same category as a tile on the home page
+      categoryTiles.append(createCategoryTile(category.name, categoryOption.value));
     });
+
+    // ✅ ADDED · show the "Shop by category" block only when there is at least one tile
+    categorySection.hidden = categoryList.length === 0;
   } catch (error) {
     showMessage(statusMessage, error.message, "error");
   }
+}
+
+// ---------------------------------------------------------------------
+// ✅ ADDED · Home page · build ONE category tile (a button)
+// ---------------------------------------------------------------------
+function createCategoryTile(categoryName, categoryValue) {
+  const categoryTile = make("button", "category-tile");
+  categoryTile.type = "button";
+
+  // Round icon with the first letter of the name. It is decoration only,
+  // so screen readers skip it and read just the name.
+  const tileIcon = make("span", "category-tile__icon", categoryName.charAt(0).toUpperCase());
+  tileIcon.setAttribute("aria-hidden", "true");
+  categoryTile.append(tileIcon, make("span", "", categoryName));   // make() uses textContent → safe
+
+  // Click → choose this category in the dropdown, load its products, go down to the list
+  categoryTile.addEventListener("click", () => {
+    categorySelect.value = categoryValue;
+    currentPage = 1;
+    loadProducts();
+    $("#all-products").scrollIntoView({ behavior: "smooth" });
+  });
+
+  return categoryTile;
 }
 
 // ---------------------------------------------------------------------
@@ -164,7 +202,29 @@ sortSelect.addEventListener("change", () => { currentPage = 1; loadProducts(); }
 $("#filters").addEventListener("submit", (event) => event.preventDefault());
 
 // ---------------------------------------------------------------------
+// ✅ ADDED · Home page · "New arrivals" row: GET /products → the newest ones
+// ---------------------------------------------------------------------
+async function loadNewArrivals() {
+  showMessage(newArrivalsStatus, "Loading…");                       // loading state
+
+  try {
+    const response = await api(`/products?sort=newest&per_page=${NEW_ARRIVALS_COUNT}`);
+
+    if (response.data.length === 0) {                               // empty state
+      showMessage(newArrivalsStatus, "No products yet.");
+      return;
+    }
+
+    showMessage(newArrivalsStatus, "");                             // success → the message is hidden
+    newArrivalsRow.replaceChildren(...response.data.map(createProductCard));   // same card as the list below
+  } catch (error) {
+    showMessage(newArrivalsStatus, error.message, "error");         // error state
+  }
+}
+
+// ---------------------------------------------------------------------
 // 8) Start: fill the categories and show the first page of products
 // ---------------------------------------------------------------------
 loadCategories();
+loadNewArrivals();   // ✅ ADDED
 loadProducts();
