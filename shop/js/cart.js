@@ -1,4 +1,4 @@
-// MODULE S3 · Cart  ·  Owner: [name]
+// MODULE S3 · Cart  ·  Owner: [khadeja]
 // Your cart
 requireLogin();
 // TODO 1  GET /cart                  → { items: [{ product_id, quantity, subtotal, product }], count, total }
