@@ -69,3 +69,6 @@
   .admin-header nav { flex-wrap: wrap; gap: 10px; }
   .status-chart__row { grid-template-columns: 80px 1fr 28px; }
 }
+/* ✅ ADDED · A1 admin header: shop colour + a "Log out" button you can read · Owner: Gezlan */
+.admin-header { background: var(--color-primary); }
+.admin-header .btn--secondary { color: #fff; border-color: rgba(255, 255, 255, 0.6); }
