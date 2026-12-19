@@ -18,14 +18,20 @@
     </nav>
   </header>
 
-  <main class="container">
-    <!-- ✅ ADDED · Home page · welcome banner -->
-    <section class="hero">
-      <p class="hero__eyebrow">Flowers &amp; gifts</p>
-      <h1>Make every moment bloom</h1>
-      <p class="hero__text">Hand-picked bouquets and gifts, wrapped and ready to give.</p>
-      <a href="#all-products" class="btn hero__button">Shop the collection</a>
+  <main>
+    <!-- ✅ ADDED · Home page · welcome banner, across the whole screen.
+         ✅ CHANGED · it now sits outside .container and has the extra class hero--wide -->
+    <section class="hero hero--wide">
+      <div class="container hero__inner">
+        <p class="hero__eyebrow">Bouquets for every occasion</p>
+        <h1>Make every moment bloom</h1>
+        <p class="hero__text">Hand-picked bouquets and gifts, wrapped and ready to give.</p>
+        <a href="#all-products" class="btn hero__button">Shop the collection</a>
+      </div>
     </section>
+
+    <!-- ✅ CHANGED · the rest of the page is inside .container -->
+    <div class="container">
 
     <!-- ✅ ADDED · Home page · one tile per category (js/index.js fills it and shows it) -->
     <section id="category-section" aria-labelledby="categories-title" hidden>
@@ -61,6 +67,7 @@
     <p id="status" class="message message--info" hidden></p>
     <div id="products" class="product-grid"></div>
     <nav id="pagination" class="pagination"></nav>
+    </div>
   </main>
 
   <!-- Order matters: config → api → ui → this page's script -->
