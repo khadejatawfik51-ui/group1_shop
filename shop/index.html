@@ -19,7 +19,29 @@
   </header>
 
   <main class="container">
-    <h1>Products</h1>
+    <!-- ✅ ADDED · Home page · welcome banner -->
+    <section class="hero">
+      <p class="hero__eyebrow">Flowers &amp; gifts</p>
+      <h1>Make every moment bloom</h1>
+      <p class="hero__text">Hand-picked bouquets and gifts, wrapped and ready to give.</p>
+      <a href="#all-products" class="btn hero__button">Shop the collection</a>
+    </section>
+
+    <!-- ✅ ADDED · Home page · one tile per category (js/index.js fills it and shows it) -->
+    <section id="category-section" aria-labelledby="categories-title" hidden>
+      <h2 id="categories-title">Shop by category</h2>
+      <div id="category-tiles" class="category-tiles"></div>
+    </section>
+
+    <!-- ✅ ADDED · Home page · the newest products (js/index.js fills it) -->
+    <section aria-labelledby="new-arrivals-title">
+      <h2 id="new-arrivals-title">New arrivals</h2>
+      <p id="new-arrivals-status" class="message message--info" hidden></p>
+      <div id="new-arrivals" class="product-row"></div>
+    </section>
+
+    <!-- ✅ CHANGED · was <h1>Products</h1> (the page keeps one h1: the banner title) -->
+    <h2 id="all-products">All products</h2>
     <form id="filters" class="filters">
       <label for="search" class="sr-only">Search</label>
       <input id="search" type="search" placeholder="Search…">
@@ -48,5 +70,3 @@
   <script src="js/index.js"></script>
 </body>
 </html>
-
-
