@@ -207,16 +207,47 @@ $("#filters").addEventListener("submit", (event) => event.preventDefault());
 async function loadNewArrivals() {
   showMessage(newArrivalsStatus, "Loading…");                       // loading state
 
+  // 🔧 CHANGED · the 2 newest products from EACH category.
+  // The result is remembered for 10 minutes in this browser tab, so the row
+  // appears instantly on the next visits instead of waiting for the slow API.
+  const CACHE_KEY = "blossom_new_arrivals";
   try {
-    const response = await api(`/products?sort=newest&per_page=${NEW_ARRIVALS_COUNT}`);
+    const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null");
+    if (cached && Date.now() - cached.time < 10 * 60 * 1000) {
+      showMessage(newArrivalsStatus, "");
+      newArrivalsRow.replaceChildren(...cached.products.map(createProductCard));
+      return;
+    }
+  } catch (cacheError) { /* no cache available → just load from the API */ }
 
-    if (response.data.length === 0) {                               // empty state
+  try {
+    const categoryResponse = await api("/categories");
+    const categoryList = Array.isArray(categoryResponse) ? categoryResponse : categoryResponse.data;
+
+    // One request per category, all at the same time.
+    // allSettled → if ONE category fails, the others are still shown.
+    const results = await Promise.allSettled(
+      categoryList.map((category) =>
+        api(`/products?sort=newest&per_page=2&category=${category.slug ?? category.id}`)
+      )
+    );
+    const products = results
+      .filter((result) => result.status === "fulfilled")
+      .flatMap((result) => result.value.data);
+
+    if (products.length === 0) {                                    // empty or all failed
+      const firstFailure = results.find((result) => result.status === "rejected");
+      if (firstFailure) throw firstFailure.reason;
       showMessage(newArrivalsStatus, "No products yet.");
       return;
     }
 
     showMessage(newArrivalsStatus, "");                             // success → the message is hidden
-    newArrivalsRow.replaceChildren(...response.data.map(createProductCard));   // same card as the list below
+    newArrivalsRow.replaceChildren(...products.map(createProductCard));   // same card as the list below
+
+    try {
+      sessionStorage.setItem(CACHE_KEY, JSON.stringify({ time: Date.now(), products }));
+    } catch (cacheError) { /* storage blocked → ignore */ }
   } catch (error) {
     showMessage(newArrivalsStatus, error.message, "error");         // error state
   }
