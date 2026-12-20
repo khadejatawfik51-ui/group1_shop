@@ -149,12 +149,16 @@ function showPagination(pageNumber, lastPageNumber) {
 // ---------------------------------------------------------------------
 // 6) TODO 2 + 5 · GET /products → show cards (with loading, empty, error)
 // ---------------------------------------------------------------------
+// 🔧 CHANGED · The API returns 500 for the ?category= filter, so the category is NOT sent to the API.
+// When a category is chosen, we load all the products here and keep only that category.
+let allProductsCache = { key: "", list: [] };   // remembers the loaded list while sort/search stay the same
+
 async function loadProducts() {
-  // Build the query: ?sort=newest&page=1&per_page=12&search=lamp&category=books
-  const queryParams = new URLSearchParams({ sort: sortSelect.value, page: currentPage, per_page: 12 });
+  // Build the query: ?sort=newest&page=1&per_page=12&search=lamp   (no category!)
+  const baseParams = new URLSearchParams({ sort: sortSelect.value, per_page: 12 });
   const searchText = searchInput.value.trim();
-  if (searchText) queryParams.set("search", searchText);                        // only when not empty
-  if (categorySelect.value) queryParams.set("category", categorySelect.value);  // only when chosen
+  if (searchText) baseParams.set("search", searchText);                         // only when not empty
+  const chosenCategory = categorySelect.value;                                  // "" = all categories
 
   // Loading state
   showMessage(statusMessage, "Loading…");
@@ -162,19 +166,63 @@ async function loadProducts() {
   paginationBar.replaceChildren();
 
   try {
-    // Response: { data: [...products], current_page, last_page, total }
-    const response = await api(`/products?${queryParams}`);
+    let productList;          // the products to show on this page
+    let shownPage;            // current page number
+    let lastPage;             // number of pages
+
+    if (!chosenCategory) {
+      // All categories → normal API pagination
+      const pageParams = new URLSearchParams(baseParams);
+      pageParams.set("page", currentPage);
+      const response = await api(`/products?${pageParams}`);   // { data: [...], current_page, last_page, total }
+      productList = response.data;
+      shownPage = response.current_page;
+      lastPage = response.last_page;
+    } else {
+      // One category → load every page (or reuse the list we already loaded), then filter here
+      const cacheKey = baseParams.toString();
+      if (allProductsCache.key !== cacheKey) {
+        const firstParams = new URLSearchParams(baseParams);
+        firstParams.set("page", 1);
+        const firstResponse = await api(`/products?${firstParams}`);
+        let everyProduct = firstResponse.data;
+
+        const otherRequests = [];
+        for (let pageNumber = 2; pageNumber <= firstResponse.last_page; pageNumber++) {
+          const otherParams = new URLSearchParams(baseParams);
+          otherParams.set("page", pageNumber);
+          otherRequests.push(api(`/products?${otherParams}`));
+        }
+        const otherPages = await Promise.allSettled(otherRequests);   // one failed page does not stop the others
+        otherPages.forEach((page) => {
+          if (page.status === "fulfilled") everyProduct = everyProduct.concat(page.value.data);
+        });
+        allProductsCache = { key: cacheKey, list: everyProduct };
+      }
+
+      // Keep only the chosen category (the value is the category slug, or the id)
+      const matchingProducts = allProductsCache.list.filter(
+        (product) =>
+          String(product.category?.slug) === String(chosenCategory) ||
+          String(product.category_id) === String(chosenCategory)
+      );
+
+      // Our own pagination: 12 products per page
+      lastPage = Math.max(1, Math.ceil(matchingProducts.length / 12));
+      shownPage = Math.min(currentPage, lastPage);
+      productList = matchingProducts.slice((shownPage - 1) * 12, shownPage * 12);
+    }
 
     // Empty state
-    if (response.data.length === 0) {
+    if (productList.length === 0) {
       showMessage(statusMessage, "No products found.");
       return;
     }
 
     // Success state
     showMessage(statusMessage, "");                              // empty text → message is hidden
-    productsGrid.replaceChildren(...response.data.map(createProductCard));
-    showPagination(response.current_page, response.last_page);
+    productsGrid.replaceChildren(...productList.map(createProductCard));
+    showPagination(shownPage, lastPage);
   } catch (error) {
     // Error state (readable message from the API)
     showMessage(statusMessage, error.message, "error");
