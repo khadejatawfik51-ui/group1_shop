@@ -208,24 +208,15 @@ async function loadNewArrivals() {
   showMessage(newArrivalsStatus, "Loading…");                       // loading state
 
   try {
-    // 🔧 CHANGED · the 2 newest products from EACH category (a mix), instead of the 6 newest overall
-    const categoryResponse = await api("/categories");
-    const categoryList = Array.isArray(categoryResponse) ? categoryResponse : categoryResponse.data;
+    const response = await api(`/products?sort=newest&per_page=${NEW_ARRIVALS_COUNT}`);
 
-    const results = await Promise.all(
-      categoryList.map((category) =>
-        api(`/products?sort=newest&per_page=2&category=${category.slug ?? category.id}`)
-      )
-    );
-    const products = results.flatMap((result) => result.data);
-
-    if (products.length === 0) {                                    // empty state
+    if (response.data.length === 0) {                               // empty state
       showMessage(newArrivalsStatus, "No products yet.");
       return;
     }
 
     showMessage(newArrivalsStatus, "");                             // success → the message is hidden
-    newArrivalsRow.replaceChildren(...products.map(createProductCard));   // same card as the list below
+    newArrivalsRow.replaceChildren(...response.data.map(createProductCard));   // same card as the list below
   } catch (error) {
     showMessage(newArrivalsStatus, error.message, "error");         // error state
   }
