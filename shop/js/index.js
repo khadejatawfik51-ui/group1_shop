@@ -208,15 +208,37 @@ async function loadNewArrivals() {
   showMessage(newArrivalsStatus, "Loading…");                       // loading state
 
   try {
-    const response = await api(`/products?sort=newest&per_page=${NEW_ARRIVALS_COUNT}`);
+    // 🔧 CHANGED · the 2 newest products from EACH category (a mix).
+    // It does NOT use the ?category= filter (the API returns 500 for it):
+    // it loads all products (newest first) and groups them by category here.
+    const firstPage = await api("/products?sort=newest&per_page=50&page=1");
+    let allProducts = firstPage.data;
 
-    if (response.data.length === 0) {                               // empty state
+    if (firstPage.last_page > 1) {
+      const otherPages = [];
+      for (let pageNumber = 2; pageNumber <= firstPage.last_page; pageNumber++) {
+        otherPages.push(api(`/products?sort=newest&per_page=50&page=${pageNumber}`));
+      }
+      const otherResults = await Promise.all(otherPages);
+      allProducts = allProducts.concat(otherResults.flatMap((result) => result.data));
+    }
+
+    // Keep only the first 2 products (= the newest) of every category
+    const productsByCategory = {};
+    allProducts.forEach((product) => {
+      const key = product.category?.slug ?? product.category_id;
+      productsByCategory[key] = productsByCategory[key] ?? [];
+      if (productsByCategory[key].length < 2) productsByCategory[key].push(product);
+    });
+    const products = Object.values(productsByCategory).flat();
+
+    if (products.length === 0) {                                    // empty state
       showMessage(newArrivalsStatus, "No products yet.");
       return;
     }
 
     showMessage(newArrivalsStatus, "");                             // success → the message is hidden
-    newArrivalsRow.replaceChildren(...response.data.map(createProductCard));   // same card as the list below
+    newArrivalsRow.replaceChildren(...products.map(createProductCard));   // same card as the list below
   } catch (error) {
     showMessage(newArrivalsStatus, error.message, "error");         // error state
   }
