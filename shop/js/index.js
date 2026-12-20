@@ -221,23 +221,33 @@ async function loadNewArrivals() {
   } catch (cacheError) { /* no cache available → just load from the API */ }
 
   try {
-    const categoryResponse = await api("/categories");
-    const categoryList = Array.isArray(categoryResponse) ? categoryResponse : categoryResponse.data;
+    // The API returns 500 for the ?category= filter, so we do NOT use it.
+    // We load the products (newest first) with the same request that "All products" uses,
+    // then keep the first 2 (= the newest) of every category here in the browser.
+    const firstPage = await api("/products?sort=newest&per_page=12&page=1");
+    let allProducts = firstPage.data;
 
-    // One request per category, all at the same time.
-    // allSettled → if ONE category fails, the others are still shown.
-    const results = await Promise.allSettled(
-      categoryList.map((category) =>
-        api(`/products?sort=newest&per_page=2&category=${category.slug ?? category.id}`)
-      )
-    );
-    const products = results
-      .filter((result) => result.status === "fulfilled")
-      .flatMap((result) => result.value.data);
+    if (firstPage.last_page > 1) {
+      const otherPageRequests = [];
+      for (let pageNumber = 2; pageNumber <= firstPage.last_page; pageNumber++) {
+        otherPageRequests.push(api(`/products?sort=newest&per_page=12&page=${pageNumber}`));
+      }
+      // allSettled → if one page fails, the other pages are still used
+      const otherPages = await Promise.allSettled(otherPageRequests);
+      otherPages.forEach((page) => {
+        if (page.status === "fulfilled") allProducts = allProducts.concat(page.value.data);
+      });
+    }
 
-    if (products.length === 0) {                                    // empty or all failed
-      const firstFailure = results.find((result) => result.status === "rejected");
-      if (firstFailure) throw firstFailure.reason;
+    const productsByCategory = {};
+    allProducts.forEach((product) => {
+      const key = product.category?.slug ?? product.category_id;
+      productsByCategory[key] = productsByCategory[key] ?? [];
+      if (productsByCategory[key].length < 2) productsByCategory[key].push(product);
+    });
+    const products = Object.values(productsByCategory).flat();
+
+    if (products.length === 0) {                                    // empty state
       showMessage(newArrivalsStatus, "No products yet.");
       return;
     }
