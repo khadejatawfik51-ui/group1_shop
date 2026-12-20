@@ -37,8 +37,9 @@ async function loadCategories() {
     categoryList.forEach((category) => {
       // Option text: "Books (12)"
       const categoryOption = make("option", "", `${category.name} (${category.products_count ?? 0})`);
-      // Value sent to the API. If filtering shows nothing, use category.id here.
-      categoryOption.value = category.slug ?? category.id;
+      // Value sent to the API.
+      // 🔧 CHANGED · now uses category.id (was: category.slug ?? category.id)
+      categoryOption.value = category.id;
       categorySelect.append(categoryOption);
 
       // ✅ ADDED · the same category as a tile on the home page
