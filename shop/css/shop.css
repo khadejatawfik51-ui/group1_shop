@@ -126,6 +126,11 @@
   margin: 5px 0;
 }
 
+/* ✅ CHANGED · السعر يلزق في أسفل البطاقة، فتصير الأسعار والأزرار في خط واحد */
+.product-card__price {
+  margin-top: auto;
+}
+
 .no-image {
   height: 190px;
   display: grid;
@@ -468,22 +473,4 @@
   .hero--wide .hero__inner { padding-top: 44px; padding-bottom: 44px; }
   .category-tiles { grid-template-columns: repeat(3, 1fr); }
   .product-row { grid-auto-columns: 200px; }
-}
-/* ✅ CHANGED · البطاقات بنفس الارتفاع والزر في الأسفل */
-.product-card {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-
-/* ✅ CHANGED · نفس نسبة الصورة لكل المنتجات */
-.product-card img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-}
-
-/* ✅ CHANGED · الزر يلزق في آخر البطاقة */
-.product-card .btn {
-  margin-top: auto;
 }
