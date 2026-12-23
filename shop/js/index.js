@@ -256,17 +256,8 @@ async function loadNewArrivals() {
   showMessage(newArrivalsStatus, "Loading…");                       // loading state
 
   // 🔧 CHANGED · the 2 newest products from EACH category.
-  // The result is remembered for 10 minutes in this browser tab, so the row
-  // appears instantly on the next visits instead of waiting for the slow API.
-  const CACHE_KEY = "blossom_new_arrivals";
-  try {
-    const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null");
-    if (cached && Date.now() - cached.time < 10 * 60 * 1000) {
-      showMessage(newArrivalsStatus, "");
-      newArrivalsRow.replaceChildren(...cached.products.map(createProductCard));
-      return;
-    }
-  } catch (cacheError) { /* no cache available → just load from the API */ }
+  // Nothing is remembered in the browser: every visit asks the API again, so a product
+  // that the admin just added or edited shows here after a refresh.
 
   try {
     // The API returns 500 for the ?category= filter, so we do NOT use it.
@@ -302,10 +293,6 @@ async function loadNewArrivals() {
 
     showMessage(newArrivalsStatus, "");                             // success → the message is hidden
     newArrivalsRow.replaceChildren(...products.map(createProductCard));   // same card as the list below
-
-    try {
-      sessionStorage.setItem(CACHE_KEY, JSON.stringify({ time: Date.now(), products }));
-    } catch (cacheError) { /* storage blocked → ignore */ }
   } catch (error) {
     showMessage(newArrivalsStatus, error.message, "error");         // error state
   }

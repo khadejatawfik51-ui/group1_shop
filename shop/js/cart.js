@@ -1,36 +1,36 @@
-// MODULE S3 · Cart  ·  Owner: [khadeja]
-// Your cart
-requireLogin();
-// TODO 1  GET /cart                  → { items: [{ product_id, quantity, subtotal, product }], count, total }
-// TODO 2  Render each item with − / + buttons and a "Remove" button
-// TODO 3  PATCH /cart/{productId} { quantity }   (change quantity)
-// TODO 4  DELETE /cart/{productId}               (remove one)    DELETE /cart (empty all)
-// TODO 5  Every cart call returns the full cart → just re-render. Empty cart → hide checkout link
+// MODULE S3 · Cart  ·  Owner: Khadeja   // ✅ CHANGED
+// صفحة السلة: تعرض منتجات السلة، وتغيّر الكمية، وتحذف منتجًا، وتفرّغ السلة كلها.
+requireLogin(); // إذا لم يكن الزائر مسجّلًا يحوّله إلى صفحة login.html
 
-// MODULE S3 · Cart · Owner: Group 1
+// عناصر الصفحة (من cart.html) التي نحتاجها في الكود
+const cartItems = $("#cart-items");       // الصندوق الذي تُعرض فيه المنتجات
+const totalElement = $("#cart-total");    // مكان الإجمالي
+const message = $("#message");            // رسائل التحميل والأخطاء
+const checkoutLink = $("#checkout-link"); // رابط الذهاب إلى الدفع
+const emptyCartButton = $("#empty-cart");   // ✅ ADDED  // زر تفريغ السلة
 
-requireLogin();
-
-const cartItems = $("#cart-items");
-const totalElement = $("#cart-total");
-const message = $("#message");
-const checkoutLink = $("#checkout-link");
-
-// Render cart
+// رسم السلة: تستقبل بيانات السلة من الـ API وتعرضها في الصفحة
 function renderCart(cart) {
 
+  // نفرّغ الصندوق أولًا حتى لا تتكرر المنتجات عند إعادة الرسم
   cartItems.replaceChildren();
 
+  // نتأكد أن items مصفوفة، وإلا نستعمل مصفوفة فارغة
   const items = Array.isArray(cart.items)
     ? cart.items
     : [];
 
+  // تحديث الرقم في الهيدر: Cart (3)
   setCartCount(cart.count ?? 0);
 
+  // عرض الإجمالي بصيغة 12.50 LYD
   totalElement.textContent = formatPrice(cart.total ?? 0);
 
+  // إذا كانت السلة فارغة نخفي رابط الدفع وزر التفريغ
   checkoutLink.hidden = items.length === 0;
+  emptyCartButton.hidden = items.length === 0;   // ✅ ADDED
 
+  // السلة فارغة: نعرض رسالة ونخرج من الدالة
   if (items.length === 0) {
 
     cartItems.append(
@@ -44,24 +44,30 @@ function renderCart(cart) {
     return;
   }
 
+  // لكل منتج في السلة نبني بطاقة (صورة + معلومات + أزرار)
   items.forEach((item) => {
 
     const product = item.product || {};
 
+    // رقم المنتج: نستعمله في طلبات التعديل والحذف
     const productId = item.product_id ?? product.id;
 
+    // الكمية الحالية في السلة
     const quantity = Number(item.quantity) || 1;
 
+    // المخزون المتاح: لا نسمح بزيادة الكمية فوقه
     const stock = Number(product.stock) || quantity;
 
     const row = make("article", "cart-item");
 
+    // صورة المنتج (تُخفى إذا لم يكن لها رابط)
     const image = make("img", "cart-item__image");
 
     image.src = product.image_url || "";
     image.alt = product.name || "Product image";
     image.hidden = !product.image_url;
 
+    // معلومات المنتج: الاسم وسعر الوحدة والمجموع الفرعي
     const info = make("div", "cart-item__info");
 
     const name = make(
@@ -84,9 +90,10 @@ function renderCart(cart) {
 
     info.append(name, unitPrice, subtotal);
 
+    // صندوق الأزرار: − و + و Remove
     const controls = make("div", "cart-item__controls");
 
-    // Decrease quantity
+    // زر − : ينقص الكمية ويتعطل عندما تكون الكمية 1
     const decrease = make(
       "button",
       "btn btn--secondary",
@@ -104,14 +111,14 @@ function renderCart(cart) {
       updateQuantity(productId, quantity - 1);
     });
 
-    // Quantity
+    // الرقم الذي يعرض الكمية الحالية
     const quantityText = make(
       "span",
       "cart-item__quantity",
       String(quantity)
     );
 
-    // Increase quantity
+    // زر + : يزيد الكمية ويتعطل عندما تصل إلى المخزون المتاح
     const increase = make(
       "button",
       "btn btn--secondary",
@@ -130,7 +137,7 @@ function renderCart(cart) {
       updateQuantity(productId, quantity + 1);
     });
 
-    // Remove item
+    // زر Remove : يحذف هذا المنتج فقط من السلة
     const remove = make(
       "button",
       "btn btn--danger",
@@ -150,6 +157,7 @@ function renderCart(cart) {
       remove
     );
 
+    // نجمع الصورة والمعلومات والأزرار في بطاقة واحدة ونضيفها للصفحة
     row.append(image, info, controls);
 
     cartItems.append(row);
@@ -158,14 +166,16 @@ function renderCart(cart) {
 
 }
 
-// Load cart
+// تحميل السلة من الـ API وعرضها (GET /cart)
 async function loadCart() {
 
   showMessage(message, "Loading...");
 
   cartItems.replaceChildren();
 
+  // نخفي الرابط والزر إلى أن نعرف هل في السلة منتجات
   checkoutLink.hidden = true;
+  emptyCartButton.hidden = true;   // ✅ ADDED
 
   try {
 
@@ -179,6 +189,7 @@ async function loadCart() {
 
     showMessage(message, error.message, "error");
 
+    // 401 يعني أن تسجيل الدخول انتهى: نرجع إلى صفحة الدخول
     if (error.status === 401) {
       location.href =
         `login.html?next=${encodeURIComponent("cart.html")}`;
@@ -188,7 +199,7 @@ async function loadCart() {
 
 }
 
-// Update quantity
+// تغيير الكمية (PATCH /cart/{id}) ثم إعادة رسم السلة بالرد الجديد
 async function updateQuantity(productId, quantity) {
 
   showMessage(message, "Updating cart...");
@@ -209,13 +220,14 @@ async function updateQuantity(productId, quantity) {
 
   } catch (error) {
 
+    // مثال: خطأ المخزون القادم من الـ API
     showMessage(message, error.message, "error");
 
   }
 
 }
 
-// Remove product
+// حذف منتج واحد (DELETE /cart/{id}) ثم إعادة رسم السلة
 async function removeItem(productId) {
 
   showMessage(message, "Removing product...");
@@ -241,5 +253,20 @@ async function removeItem(productId) {
 
 }
 
-// Start
+// ✅ ADDED · تفريغ السلة كلها (DELETE /cart)
+emptyCartButton.addEventListener("click", async () => {
+  // نسأل المستخدم للتأكيد قبل الحذف
+  if (!confirm("Empty the whole cart?")) return;
+  showMessage(message, "Emptying cart...");
+  try {
+    const cart = await api("/cart", { method: "DELETE" });
+    showMessage(message, "");
+    // قد يرد الـ API بدون محتوى (204)، فنستعمل سلة فارغة في هذه الحالة
+    renderCart(cart ?? { items: [], count: 0, total: 0 });
+  } catch (error) {
+    showMessage(message, error.message, "error");
+  }
+});
+
+// البداية: نحمّل السلة عند فتح الصفحة
 loadCart();
