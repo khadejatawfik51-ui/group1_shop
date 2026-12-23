@@ -1,5 +1,5 @@
 
-// MODULE S1 + S3 · Owner: Group 1
+// MODULE S1 + S3 · Owner: khadeja
 
 const productContainer = $("#product");
 const message = $("#message");
