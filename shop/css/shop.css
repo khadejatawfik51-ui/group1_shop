@@ -469,3 +469,21 @@
   .category-tiles { grid-template-columns: repeat(3, 1fr); }
   .product-row { grid-auto-columns: 200px; }
 }
+/* ✅ CHANGED · البطاقات بنفس الارتفاع والزر في الأسفل */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* ✅ CHANGED · نفس نسبة الصورة لكل المنتجات */
+.product-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* ✅ CHANGED · الزر يلزق في آخر البطاقة */
+.product-card .btn {
+  margin-top: auto;
+}
