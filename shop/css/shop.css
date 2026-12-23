@@ -474,3 +474,18 @@
   .category-tiles { grid-template-columns: repeat(3, 1fr); }
   .product-row { grid-auto-columns: 200px; }
 }
+
+
+/* ✅ ADDED · M0 shop header: the menu shows icons only · Owner: Shahid
+   The words (Products, Cart, My orders) stay in the HTML, so screen readers still read them.
+   font-size: 0 only stops the browser from drawing them. */
+.site-header nav > a { position: relative; padding: 6px; font-size: 0; }
+.site-header nav > a::before { width: 24px; height: 24px; margin-right: 0; vertical-align: middle; }
+.site-header nav > a:hover::before, .site-header nav > a:focus-visible::before { opacity: 0.65; }
+/* The number of products in the cart: a small round badge on the corner of the bag */
+.site-header nav > a #cart-count { position: absolute; top: -4px; right: -8px; display: grid; place-items: center;
+                                   min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px;
+                                   background: var(--color-primary); color: #fff; font-size: 11px; font-weight: 700; line-height: 1; }
+@media (max-width: 650px) {
+  .site-header nav > a::before { display: inline-block; }   /* phone: show the icons here too (an older rule above hides them) */
+}
